@@ -24,7 +24,7 @@ jobs:
 
       - name: Build EXE
         run: |
-              pyinstaller --onefile --console --name Auto2048Gold auto2048_gold.py
+          pyinstaller --onefile --console --name Auto2048Gold auto2048_gold.py
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
