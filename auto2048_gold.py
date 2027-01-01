@@ -256,11 +256,34 @@ def best_move(board, lookahead=1):
 
 # ========== 自动控制 ==========
 def press_direction(d):
-    key = KEYS[d]
-    pyautogui.keyDown(key)
-    time.sleep(0.03)
-    pyautogui.keyUp(key)
-    time.sleep(0.12)  # 等待动画/新方块
+    # 计算棋盘中心点的屏幕坐标
+    left, top, right, bottom = BOARD_REGION
+    cx = (left + right) // 2
+    cy = (top + bottom) // 2
+    dist = 120  # 拖拽距离（像素），如果滑动没反应可以改大一点，比如 150
+
+    if d == 'up':
+        pyautogui.moveTo(cx, cy)
+        pyautogui.mouseDown()
+        pyautogui.moveTo(cx, cy - dist, duration=0.15)
+        pyautogui.mouseUp()
+    elif d == 'down':
+        pyautogui.moveTo(cx, cy)
+        pyautogui.mouseDown()
+        pyautogui.moveTo(cx, cy + dist, duration=0.15)
+        pyautogui.mouseUp()
+    elif d == 'left':
+        pyautogui.moveTo(cx, cy)
+        pyautogui.mouseDown()
+        pyautogui.moveTo(cx - dist, cy, duration=0.15)
+        pyautogui.mouseUp()
+    elif d == 'right':
+        pyautogui.moveTo(cx, cy)
+        pyautogui.mouseDown()
+        pyautogui.moveTo(cx + dist, cy, duration=0.15)
+        pyautogui.mouseUp()
+
+    time.sleep(0.3)  # 等待游戏动画和新方块生成
 
 def auto_loop():
     global running, paused
