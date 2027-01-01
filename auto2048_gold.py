@@ -404,17 +404,27 @@ def main():
 
 if __name__ == "__main__":
     def main():
-    global running, paused
-    print("=" * 50)
-    print("自动玩 2048 金币版")
-    print("3 秒后自动开始，请把模拟器切到前台...")
-    print("=" * 50)
-    time.sleep(3)
-    running = True
-    t = threading.Thread(target=auto_loop, daemon=True)
-    t.start()
-    try:
-        while True:
-            time.sleep(0.5)
-    except KeyboardInterrupt:
-        running = False
+        global running, paused
+        print("=" * 50)
+        print("自动玩 2048 金币版")
+        print("3 秒后自动开始，请把模拟器切到前台...")
+        print("=" * 50)
+        time.sleep(3)
+    
+        running = True
+        paused = False
+        t = threading.Thread(target=auto_loop, daemon=True)
+        t.start()
+    
+        print("▶️ 已开始自动操作")
+        print("按 Ctrl+C 退出程序")
+    
+        try:
+            while True:
+                time.sleep(0.5)
+        except KeyboardInterrupt:
+            running = False
+            print("程序退出")
+    
+    if __name__ == "__main__":
+        main()
