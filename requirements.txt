@@ -4,3 +4,5 @@ numpy
 pyautogui
 keyboard
 pillow
+pywin32
+psutil
